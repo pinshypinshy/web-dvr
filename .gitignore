@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+# 本物の設定は ~/.config/web-dvr/ に置く。誤ってここに置いてもコミットされないようにする
+/config.toml

@@ -1,0 +1,31 @@
+[project]
+name = "web-dvr"
+version = "0.1.0"
+description = "設定ファイルに書いた予約どおりに、ライブ配信を録画する"
+authors = [
+    { name = "Yuki Hiraishi", email = "211087175+pinshypinshy@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "streamlink>=8.6.3",
+]
+
+[project.scripts]
+web-dvr = "web_dvr:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

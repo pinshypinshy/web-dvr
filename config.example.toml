@@ -1,0 +1,19 @@
+# web-dvr の設定ファイルの例。本物は ~/.config/web-dvr/config.toml に置く（git では管理しない）。
+# 変えたら `web-dvr sync` を実行する。誤りがあれば、その時点でエラーになる。
+
+# [settings] は省略できる。書いた場合の既定値は次のとおり（パスは絶対パスか ~ で始める）
+# [settings]
+# output_dir = "~/Movies/web-dvr"        # 録画の保存先（<title>/<日付>_<title>.mp4）
+# log_dir = "~/Library/Logs/web-dvr"     # ログ（実行ごとのログと runs.log）
+# ffmpeg = "~/.local/bin/ffmpeg"
+# ffprobe = "~/.local/bin/ffprobe"
+# min_free_gb = 10                       # 空き容量がこれより少なければ録画しない
+
+[[jobs]]
+id = "example-show"          # launchd のラベルに使う。英小文字・数字・ハイフン
+title = "例の番組"               # 保存先のフォルダ名とファイル名に使う
+url = "https://www.twitch.tv/example_channel"   # streamlink が対応しているURL
+quality = "720p30,720p60,720p,best"             # 左から順に、あるものを選ぶ
+dates = [2030-04-05, 2030-04-12]                 # 録画する日（年まで書く）
+start = "12:55"                 # この時刻に起動し、配信が始まるのを待つ
+end = "15:00"                   # この時刻に録画を止める（日はまたげない）
